@@ -1,26 +1,26 @@
-// faz a ponte entre o model e a view
-// aqui ficam as acoes que o usuario dispara na interface
+// o controller faz a conversa entre tela e regra de negocio
+// ele nao guarda html nem regra pesada, ele so organiza o fluxo
 class QuitandaController {
     constructor(model, view) {
         this.model = model
         this.view = view
 
-        // faz o bind dos metodos para manter o contexto da classe nos eventos
+        // o bind evita perder o this quando esses metodos forem usados como callback nos eventos
         this.handleCadastrarProduto = this.handleCadastrarProduto.bind(this)
         this.handleRegistrarEntrada = this.handleRegistrarEntrada.bind(this)
         this.handleRegistrarVenda = this.handleRegistrarVenda.bind(this)
     }
 
-    // inicia o fluxo principal do sistema
-    // primeiro valida se recebeu model e view
-    // depois conecta os eventos e desenha os dados na tela
+    // esse e o ponto de partida da aplicacao
+    // primeiro garante as dependencias, depois conecta eventos e por fim desenha a tela
     iniciar() {
         this.validarDependencias()
         this.configurarEventos()
         this.atualizarTela()
     }
 
-    // garante que o controller recebeu as camadas que precisa para funcionar
+    // se model ou view nao existirem o sistema ate pode carregar, mas nao vai funcionar direito
+    // entao falhar cedo aqui ajuda a descobrir erro de montagem
     validarDependencias() {
         if (!this.model) {
             throw new Error('o controller precisa de um model')
@@ -31,16 +31,15 @@ class QuitandaController {
         }
     }
 
-    // conecta os metodos da view com os metodos do controller
-    // a view deve chamar esses callbacks quando o usuario enviar os formularios
+    // aqui eu digo para cada formulario qual acao do controller ele deve chamar
+    // isso deixa a view desacoplada da regra de negocio
     configurarEventos() {
         this.chamarMetodoView('bindCadastrarProduto', this.handleCadastrarProduto)
         this.chamarMetodoView('bindRegistrarEntrada', this.handleRegistrarEntrada)
         this.chamarMetodoView('bindRegistrarVenda', this.handleRegistrarVenda)
     }
 
-    // atualiza todos os dados exibidos na interface
-    // busca as informacoes no model e entrega para a view renderizar
+    // sempre que algo muda eu busco uma foto nova do estado atual e mando a view redesenhar
     atualizarTela() {
         const produtos = this.model.listarProdutos()
         const movimentacoes = this.model.listarMovimentacoes()
@@ -50,8 +49,7 @@ class QuitandaController {
         this.chamarMetodoView('renderizarOpcoesProdutos', produtos)
     }
 
-    // centraliza a chamada de metodos da view
-    // isso evita repetir varios ifs antes de cada chamada
+    // esse helper existe para evitar repetir checagem de metodo antes de cada chamada na view
     chamarMetodoView(nomeMetodo, ...args) {
         if (!this.view) {
             return null
@@ -66,14 +64,14 @@ class QuitandaController {
         return metodo.apply(this.view, args)
     }
 
-    // exibe a mensagem de sucesso ou erro que veio do model
+    // o model devolve sucesso ou erro e aqui eu transformo isso em feedback visual
     mostrarMensagem(resultado) {
         const tipoMensagem = resultado.sucesso ? 'sucesso' : 'erro'
 
         this.chamarMetodoView('mostrarMensagem', resultado.mensagem, tipoMensagem)
     }
 
-    // limpa apenas o formulario que acabou de ser usado
+    // limpar so o formulario usado deixa a experiencia mais natural para quem esta operando a tela
     limparFormulario(tipoFormulario) {
         if (tipoFormulario === 'cadastro') {
             this.chamarMetodoView('limparFormularioCadastro')
@@ -90,8 +88,8 @@ class QuitandaController {
         }
     }
 
-    // concentra o fluxo depois de cada operacao
-    // mostra a mensagem e atualiza a tela quando a acao da certo
+    // esse metodo junta o comportamento comum depois de cada operacao
+    // mostrar mensagem sempre, atualizar tela so quando der certo
     tratarResultado(resultado, tipoFormulario) {
         this.mostrarMensagem(resultado)
 
@@ -105,21 +103,21 @@ class QuitandaController {
         return resultado
     }
 
-    // recebe os dados do formulario de cadastro e envia para o model
+    // daqui para baixo cada handler pega os dados crus da view e delega a regra para o model
     handleCadastrarProduto(dadosProduto) {
         const resultado = this.model.cadastrarProduto(dadosProduto)
 
         return this.tratarResultado(resultado, 'cadastro')
     }
 
-    // recebe os dados de entrada de estoque e envia para o model
+    // entrada de estoque segue o mesmo fluxo padrao
     handleRegistrarEntrada(dadosEntrada) {
         const resultado = this.model.registrarEntrada(dadosEntrada)
 
         return this.tratarResultado(resultado, 'entrada')
     }
 
-    // recebe os dados da venda e envia para o model
+    // venda tambem usa o mesmo fechamento para manter o controller consistente
     handleRegistrarVenda(dadosVenda) {
         const resultado = this.model.registrarVenda(dadosVenda)
 
