@@ -1,0 +1,291 @@
+/* paleta principal do painel para manter a identidade visual consistente */
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-alt: #f7f9fb;
+    --text: #1f2a37;
+    --muted: #607084;
+    --border: #d7dee7;
+    --accent: #3e6b89;
+    --accent-strong: #2a4d63;
+    --accent-soft: #e7eff5;
+    --danger: #b94a48;
+    --danger-soft: #fbe8e7;
+}
+
+/* esse reset pequeno evita surpresas com largura e espacos */
+* {
+    box-sizing: border-box;
+}
+
+/* base geral da pagina */
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #f6f8fb 0%, var(--bg) 100%);
+}
+
+/* tiro margens padrao para controlar melhor o espacamento */
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+/* area central que segura todo o conteudo */
+.app {
+    width: min(1080px, 92vw);
+    margin: 0 auto;
+    padding: 24px 0 40px;
+}
+
+/* hero e card compartilham a mesma base para a interface ficar coesa */
+.hero,
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* o hero funciona como cabecalho do painel */
+.hero {
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    border-left: 6px solid var(--accent);
+}
+
+/* titulo principal com tamanho flexivel para desktop e celular */
+.hero h1 {
+    margin-top: 4px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+/* texto de apoio com leitura mais tranquila */
+.descricao {
+    max-width: 64ch;
+    margin-top: 8px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+/* rotulo pequeno usado nas secoes */
+.sobretitulo {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* faixa onde aparecem avisos de sucesso e erro */
+.mensagem {
+    min-height: 22px;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+/* os dois estados compartilham espacamento e formato */
+.mensagem--sucesso,
+.mensagem--erro {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+/* feedback positivo */
+.mensagem--sucesso {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+/* feedback de erro */
+.mensagem--erro {
+    color: #8d2f2d;
+    background: var(--danger-soft);
+}
+
+/* grid dos formularios para aproveitar bem o espaco sem ficar complexo */
+.painel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* bloco padrao da interface */
+.card {
+    margin-bottom: 14px;
+    padding: 18px;
+}
+
+/* titulo interno de cada card */
+.card h2 {
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+}
+
+/* todos os formularios seguem a mesma estrutura de empilhamento */
+form {
+    display: grid;
+    gap: 12px;
+}
+
+/* campo simples e campo com duas colunas compartilham o mesmo comportamento */
+.campo,
+.campo-duplo {
+    display: grid;
+    gap: 8px;
+}
+
+/* quando faz sentido eu coloco dois inputs lado a lado */
+.campo-duplo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* labels com mais peso para orientar rapido */
+label {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+/* faz os controles herdarem a fonte escolhida para o painel */
+input,
+select,
+button {
+    font: inherit;
+}
+
+/* visual basico de inputs e selects */
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* no foco eu realco o campo sem exagerar */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+/* botao principal das acoes */
+button {
+    padding: 10px 12px;
+    color: #fff;
+    font-weight: 700;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* efeito simples so para dar resposta visual */
+button:hover {
+    background: var(--accent-strong);
+}
+
+/* cabecalho das areas de tabela */
+.cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* resumo lateral como quantidade de produtos */
+.resumo {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+/* se a tabela passar da largura da tela o usuario ainda consegue rolar */
+.tabela-wrap {
+    overflow-x: auto;
+}
+
+/* tabela limpa e direta para combinar com ideia de painel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* espacamento interno das celulas */
+th,
+td {
+    padding: 11px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+/* cabecalho mais discreto para nao competir com os dados */
+th {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* esse zebrado leve ajuda a leitura horizontal */
+tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+/* remove a linha final para o bloco ficar mais limpo */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* selo visual para diferenciar entrada e venda */
+.tipo {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* entrada usa a cor principal do painel */
+.tipo-entrada {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+/* venda recebe contraste diferente para bater o olho rapido */
+.tipo-venda {
+    color: #8d2f2d;
+    background: var(--danger-soft);
+}
+
+/* mensagem quando nao ha dados na tabela */
+.vazio {
+    padding: 22px 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ajustes pequenos para telas menores */
+@media (max-width: 680px) {
+    .app {
+        padding-top: 18px;
+    }
+
+    /* no celular fica melhor empilhar do que insistir em duas colunas */
+    .campo-duplo {
+        grid-template-columns: 1fr;
+    }
+
+    /* o cabecalho das secoes tambem quebra melhor assim */
+    .cabecalho-secao {
+        display: grid;
+        align-items: start;
+    }
+}
